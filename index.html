@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallbladder Surgery Aftercare - Windsor Regional Hospital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        [dir="rtl"] {
+            direction: rtl;
+            text-align: right;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .hospital-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            font-size: 14px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .lang-toggle-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .lang-toggle {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .lang-toggle:hover {
+            background: white;
+            color: #1e3c72;
+        }
+
+        .lang-toggle.active {
+            background: white;
+            color: #1e3c72;
+        }
+
+        .title-section {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 4px solid #667eea;
+        }
+
+        .title-section h1 {
+            font-size: 28px;
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .title-section .subtitle {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #1e3c72;
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-card .icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        [dir="rtl"] .info-card .icon {
+            margin-right: 0;
+            margin-left: 10px;
+        }
+
+        .list-item {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        [dir="rtl"] .list-item {
+            border-left: none;
+            border-right: 4px solid #667eea;
+        }
+
+        .list-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        [dir="rtl"] .list-item:hover {
+            transform: translateX(-5px);
+        }
+
+        .list-item strong {
+            color: #1e3c72;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        [dir="rtl"] .warning-box {
+            border-left: none;
+            border-right: 5px solid #ffc107;
+        }
+
+        .warning-box h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .danger-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        [dir="rtl"] .danger-box {
+            border-left: none;
+            border-right: 5px solid #dc3545;
+        }
+
+        .danger-box h3 {
+            color: #721c24;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .questionnaire {
+            background: #e7f3ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .questionnaire h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .appointment-section {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .appointment-section h3 {
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .appointment-field {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .footer {
+            background: #1e3c72;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .lang-toggle-container {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="lang-toggle-container">
+                <button class="lang-toggle active" onclick="switchLanguage('en')">English</button>
+                <button class="lang-toggle" onclick="switchLanguage('es')">Español</button>
+                <button class="lang-toggle" onclick="switchLanguage('ar')">العربية</button>
+                <button class="lang-toggle" onclick="switchLanguage('fr')">Français</button>
+                <button class="lang-toggle" onclick="switchLanguage('it')">Italiano</button>
+            </div>
+            <div class="logo">🏥</div>
+            <div class="hospital-name">WINDSOR REGIONAL HOSPITAL</div>
+            <div class="tagline">OUTSTANDING CARE - NO EXCEPTIONS!</div>
+        </div>
+
+        <div class="title-section">
+            <h1 id="mainTitle">After Your Gallbladder Surgery</h1>
+            <p class="subtitle" id="subtitle">(Laparoscopic Cholecystectomy)</p>
+        </div>
+
+        <div class="content">
+            <!-- English Content -->
+            <div id="englishContent">
+                <div class="section">
+                    <h2>Things To Do</h2>
+                    <div class="list-item">
+                        <strong>1. Deep Breathing & Coughing</strong>
+                        Do deep breathing and coughing on a regular (1-2 hr.) basis to keep your lungs clear. You can apply support to your abdominal area with a small pillow when performing this exercise.
+                    </div>
+                    <div class="list-item">
+                        <strong>2. Walking</strong>
+                        Walk about as much as you can to promote circulation to your legs. This will decrease the possibility of complications, which can occur after bed-rest.
+                    </div>
+                    <div class="list-item">
+                        <strong>3. Diet</strong>
+                        Eat light meals as tolerated and slowly progress to a regular diet as tolerated. High fibre food and adequate fluid intake will help in preventing constipation.
+                    </div>
+                    <div class="list-item">
+                        <strong>4. Incision Care</strong>
+                        Keep incisions clean and dry. You may shower as directed by your physician.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Things To Know</h2>
+                    <div class="list-item">
+                        <strong>1. Activity Resumption</strong>
+                        You may resume your activities as tolerated after 48-72 hours. Rest as needed.
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h3>Things To Avoid</h3>
+                    <div class="list-item">
+                        <strong>1.</strong> Avoid any food that causes discomfort.
+                    </div>
+                    <div class="list-item">
+                        <strong>2.</strong> Avoid heavy lifting (greater than 5 pounds) and strenuous activities.
+                    </div>
+                    <div class="list-item">
+                        <strong>3.</strong> Avoid straining to have a bowel movement.
+                    </div>
+                </div>
+
+                <div class="danger-box">
+                    <h3>Things To Report To Your Doctor</h3>
+                    <div class="list-item">
+                        <strong>1.</strong> Fever, chills or temperature of 38°C or 101°F or more.
+                    </div>
+                    <div class="list-item">
+                        <strong>2.</strong> Pain, redness, swelling or warmth at incision sites.
+                    </div>
+                    <div class="list-item">
+                        <strong>3.</strong> Severe or increasing pain at incision site.
+                    </div>
+                    <div class="list-item">
+                        <strong>4.</strong> Bright red bleeding or any abnormal drainage from incision site that has a foul smell.
+                    </div>
+                    <div class="list-item">
+                        <strong>5.</strong> Any vomit or bladder difficulties.
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><span class="icon">⚠️</span> Important</h3>
+                        <p>If you experience any of the above, please seek medical attention or go to the Emergency Department.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><span class="icon">💊</span> Medications</h3>
+                        <p>Take pain medications as instructed. Do not drive or operate equipment while taking pain medications.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><span class="icon">🩺</span> Follow-Up</h3>
+                        <p>Discuss with your physician when you can start work again. Your doctor will provide guidance based on your recovery.</p>
+                    </div>
+                </div>
+
+                <div class="questionnaire">
+                    <h3>Pre-Questionnaire</h3>
+                    <p><strong>Please give us the opportunity to diagnose our care by answering the following questions:</strong></p>
+                    
+                    <div class="question">
+                        <strong>1. Did the surgeon and the information provided prepare you for the procedure?</strong>
+                        <p>Yes ☐ No ☐</p>
+                        <p>If no, please tell us how we can improve:</p>
+                    </div>
+                    
+                    <div class="question">
+                        <strong>2. Did you feel your pain was well controlled after the operation?</strong>
+                        <p>Yes ☐ No ☐</p>
+                    </div>
+                </div>
+
+                <div class="appointment-section">
+                    <h3>Follow-Up Appointment</h3>
+                    <div class="appointment-field">
+                        <strong>DATE:</strong> _______________________
+                    </div>
+                    <div class="appointment-field">
+                        <strong>TIME:</strong> _______________________
+                    </div>
+                    <div class="appointment-field">
+                        <strong>TO BE SCHEDULED:</strong>
+                        <p>_________________________________</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Comments</h2>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; min-height: 150px;">
+                        <p style="color: #666;">Space for additional notes and comments...</p>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+
+            <!-- Spanish Content -->
+            <div id="spanishContent" class="hidden">
+                <div class="section">
+                    <h2>Cosas que Hacer</h2>
+                    <div class="list-item">
+                        <strong>1. Respiración Profunda y Tos</strong>
+                        Realice respiración profunda y tos regularmente (cada 1-2 horas) para mantener sus pulmones despejados. Puede aplicar soporte a su área abdominal con una almohada pequeña al realizar este ejercicio.
+                    </div>
+                    <div class="list-item">
+                        <strong>2. Caminar</strong>
+                        Camine tanto como pueda para promover la circulación en sus piernas. Esto disminuirá la posibilidad de complicaciones que pueden ocurrir después del reposo en cama.
+                    </div>
+                    <div class="list-item">
+                        <strong>3. Dieta</strong>
+                        Coma comidas ligeras según su tolerancia y progrese lentamente a una dieta regular. Los alimentos ricos en fibra y una ingesta adecuada de líquidos ayudarán a prevenir el estreñimiento.
+                    </div>
+                    <div class="list-item">
+                        <strong>4. Cuidado de las Incisiones</strong>
+                        Mantenga las incisiones limpias y secas. Puede ducharse según las indicaciones de su médico.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Cosas que Saber</h2>
+                    <div class="list-item">
+                        <strong>1. Reanudación de Actividades</strong>
+                        Puede reanudar sus actividades según su tolerancia después de 48-72 horas. Descanse según sea necesario.
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h3>Cosas que Evitar</h3>
+                    <div class="list-item">
+                        <strong>1.</strong> Evite cualquier alimento que cause malestar.
+                    </div>
+                    <div class="list-item">
+                        <strong>2.</strong> Evite levantar objetos pesados (más de 2.3 kg) y actividades extenuantes.
+                    </div>
+                    <div class="list-item">
+                        <strong>3.</strong> Evite esforzarse para tener una evacuación intestinal.
+                    </div>
+                </div>
+
+                <div class="danger-box">
+                    <h3>Cosas que Reportar a su Médico</h3>
+                    <div class="list-item">
+                        <strong>1.</strong> Fiebre, escalofríos o temperatura de 38°C o 101°F o más.
+                    </div>
+                    <div class="list-item">
+                        <strong>2.</strong> Dolor, enrojecimiento, hinchazón o calor en los sitios de incisión.
+                    </div>
+                    <div class="list-item">
+                        <strong>3.</strong> Dolor severo o creciente en el sitio de incisión.
+                    </div>
+                    <div class="list-item">
+                        <strong>4.</strong> Sangrado rojo brillante o cualquier drenaje anormal del sitio de incisión con mal olor.
+                    </div>
+                    <div class="list-item">
+                        <strong>5.</strong> Cualquier vómito o dificultades con la vejiga.
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><span class="icon">⚠️</span> Importante</h3>
+                        <p>Si experimenta alguno de los síntomas anteriores, busque atención médica o acuda al Departamento de Emergencias.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><span class="icon">💊</span> Medicamentos</h3>
+                        <p>Tome los medicamentos para el dolor según las instrucciones. No conduzca ni opere equipos mientras tome medicamentos para el dolor.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><span class="icon">🩺</span> Seguimiento</h3>
+                        <p>Discuta con su médico cuándo puede volver al trabajo. Su médico le proporcionará orientación según su recuperación.</p>
+                    </div>
+                </div>
+
+                <div class="questionnaire">
+                    <h3>Pre-Cuestionario</h3>
+                    <p><strong>Por favor, denos la oportunidad de evaluar nuestro cuidado respondiendo las siguientes preguntas:</strong></p>
+                    
+                    <div class="question">
+                        <strong>1. ¿El cirujano y la información proporcionada lo prepararon para el procedimiento?</strong>
+                        <p>Sí ☐ No ☐</p>
+                        <p>Si no, por favor díganos cómo podemos mejorar:</p>
+                    </div>
+                    
+                    <div class="question">
+                        <strong>2. ¿Sintió que su dolor estaba bien controlado después de la operación?</strong>
+                        <p>Sí ☐ No ☐</p>
+                    </div>
+                </div>
+
+                <div class="appointment-section">
+                    <h3>Cita de Seguimiento</h3>
+                    <div class="appointment-field">
+                        <strong>FECHA:</strong> _______________________
+                    </div>
+                    <div class="appointment-field">
+                        <strong>HORA:</strong> _______________________
+                    </div>
+                    <div class="appointment-field">
+                        <strong>POR PROGRAMAR:</strong>
+                        <p>_________________________________</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Comentarios</h2>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; min-height: 150px;">
+                        <p style="color: #666;">Espacio para notas y comentarios adicionales...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arabic Content -->
+            <div id="arabicContent" class="hidden" dir="rtl">
+                <div class="section">
+                    <h2>أشياء يجب القيام بها</h2>
+                    <div class="list-item">
+                        <strong>1. التنفس العميق والسعال</strong>
+                        قم بالتنفس العميق والسعال بشكل منتظم (كل 1-2 ساعة) للحفاظ على نظافة رئتيك.
+                    </div>
+                    <div class="list-item">
+                        <strong>2. المشي</strong>
+                        امشِ قدر المستطاع لتعزيز الدورة الدموية في ساقيك.
+                    </div>
+                    <div class="list-item">
+                        <strong>3. النظام الغذائي</strong>
+                        تناول وجبات خفيفة حسب التحمل وتقدم تدريجياً إلى نظام غذائي منتظم.
+                    </div>
+                    <div class="list-item">
+                        <strong>4. العناية بالجرح</strong>
+                        حافظ على نظافة وجفاف الجروح.
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h3>أشياء يجب تجنبها</h3>
+                    <div class="list-item">
+                        <strong>1.</strong> تجنب أي طعام يسبب عدم الراحة.
+                    </div>
+                    <div class="list-item">
+                        <strong>2.</strong> تجنب رفع الأشياء الثقيلة والأنشطة الشاقة.
+                    </div>
+                </div>
+
+                <div class="danger-box">
+                    <h3>أشياء يجب إبلاغ طبيبك بها</h3>
+                    <div class="list-item">
+                        <strong>1.</strong> الحمى أو درجة حرارة 38 درجة مئوية أو أكثر.
+                    </div>
+                    <div class="list-item">
+                        <strong>2.</strong> ألم أو احمرار أو تورم في مواقع الجروح.
+                    </div>
+                    <div class="list-item">
+                        <strong>3.</strong> نزيف أحمر أو إفرازات غير طبيعية.
+                    </div>
+                </div>
+            </div>
+
+            <!-- French Content -->
+            <div id="frenchContent" class="hidden">
+                <div class="section">
+                    <h2>Choses à Faire</h2>
+                    <div class="list-item">
+                        <strong>1. Respiration Profonde</strong>
+                        Pratiquez la respiration profonde régulièrement pour garder vos poumons dégagés.
+                    </div>
+                    <div class="list-item">
+                        <strong>2. Marche</strong>
+                        Marchez autant que possible pour favoriser la circulation.
+                    </div>
+                    <div class="list-item">
+                        <strong>3. Régime</strong>
+                        Mangez des repas légers et progressez vers un régime régulier.
+                    </div>
+                    <div class="list-item">
+                        <strong>4. Soins des Incisions</strong>
+                        Gardez les incisions propres et sèches.
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h3>Choses à Éviter</h3>
+                    <div class="list-item">
+                        <strong>1.</strong> Évitez tout aliment causant de l'inconfort.
+                    </div>
+                    <div class="list-item">
+                        <strong>2.</strong> Évitez de soulever des charges lourdes.
+                    </div>
+                </div>
+
+                <div class="danger-box">
+                    <h3>Signaler à Votre Médecin</h3>
+                    <div class="list-item">
+                        <strong>1.</strong> Fièvre de 38°C ou plus.
+                    </div>
+                    <div class="list-item">
+                        <strong>2.</strong> Douleur ou rougeur aux sites d'incision.
+                    </div>
+                    <div class="list-item">
+                        <strong>3.</strong> Saignement rouge vif.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Italian Content -->
+            <div id="italianContent" class="hidden">
+                <div class="section">
+                    <h2>Cose da Fare</h2>
+                    <div class="list-item">
+                        <strong>1. Respirazione Profonda</strong>
+                        Esegui respirazione profonda regolarmente per mantenere i polmoni puliti.
+                    </div>
+                    <div class="list-item">
+                        <strong>2. Camminare</strong>
+                        Cammina il più possibile per promuovere la circolazione.
+                    </div>
+                    <div class="list-item">
+                        <strong>3. Dieta</strong>
+                        Mangia pasti leggeri e progredisci verso una dieta regolare.
+                    </div>
+                    <div class="list-item">
+                        <strong>4. Cura delle Incisioni</strong>
+                        Mantieni le incisioni pulite e asciutte.
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h3>Cose da Evitare</h3>
+                    <div class="list-item">
+                        <strong>1.</strong> Evita cibi che causano disagio.
+                    </div>
+                    <div class="list-item">
+                        <strong>2.</strong> Evita di sollevare pesi.
+                    </div>
+                </div>
+
+                <div class="danger-box">
+                    <h3>Riferire al Medico</h3>
+                    <div class="list-item">
+                        <strong>1.</strong> Febbre di 38°C o superiore.
+                    </div>
+                    <div class="list-item">
+                        <strong>2.</strong> Dolore o arrossamento.
+                    </div>
+                    <div class="list-item">
+                        <strong>3.</strong> Sanguinamento rosso vivo.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>WRH 0931 (REV 07/03)</p>
+            <p style="margin-top: 10px;">Windsor Regional Hospital</p>
+        </div>
+    </div>
+
+    <script>
+        function switchLanguage(lang) {
+            document.getElementById('englishContent').classList.add('hidden');
+            document.getElementById('spanishContent').classList.add('hidden');
+            document.getElementById('arabicContent').classList.add('hidden');
+            document.getElementById('frenchContent').classList.add('hidden');
+            document.getElementById('italianContent').classList.add('hidden');
+            
+            const buttons = document.querySelectorAll('.lang-toggle');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            const mainTitle = document.getElementById('mainTitle');
+            const subtitle = document.getElementById('subtitle');
+            
+            if (lang === 'en') {
+                document.getElementById('englishContent').classList.remove('hidden');
+                mainTitle.textContent = 'After Your Gallbladder Surgery';
+                subtitle.textContent = '(Laparoscopic Cholecystectomy)';
+                document.body.setAttribute('dir', 'ltr');
+                buttons[0].classList.add('active');
+            } else if (lang === 'es') {
+                document.getElementById('spanishContent').classList.remove('hidden');
+                mainTitle.textContent = 'Después de su Cirugía de Vesícula Biliar';
+                subtitle.textContent = '(Colecistectomía Laparoscópica)';
+                document.body.setAttribute('dir', 'ltr');
+                buttons[1].classList.add('active');
+            } else if (lang === 'ar') {
+                document.getElementById('arabicContent').classList.remove('hidden');
+                mainTitle.textContent = 'بعد جراحة المرارة';
+                subtitle.textContent = '(استئصال المرارة بالمنظار)';
+                document.body.setAttribute('dir', 'rtl');
+                buttons[2].classList.add('active');
+            } else if (lang === 'fr') {
+                document.getElementById('frenchContent').classList.remove('hidden');
+                mainTitle.textContent = 'Après Votre Chirurgie de la Vésicule Biliaire';
+                subtitle.textContent = '(Cholécystectomie Laparoscopique)';
+                document.body.setAttribute('dir', 'ltr');
+                buttons[3].classList.add('active');
+            } else if (lang === 'it') {
+                document.getElementById('italianContent').classList.remove('hidden');
+                mainTitle.textContent = 'Dopo la Chirurgia della Cistifellea';
+                subtitle.textContent = '(Colecistectomia Laparoscopica)';
+                document.body.setAttribute('dir', 'ltr');
+                buttons[4].classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
